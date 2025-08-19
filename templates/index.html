@@ -1,0 +1,15 @@
+<!-- Analisis Laporan GPT -->
+{% if analysis_summary %}
+  <h4 class="mt-4">🧠 Analisis Otomatis</h4>
+  <div class="alert alert-info">
+    <b>Ringkasan:</b><br>
+    {{ analysis_summary }}
+  </div>
+{% endif %}
+
+{% if analysis_insight %}
+  <div class="alert alert-success">
+    <b>Insight & Rekomendasi:</b><br>
+    {{ analysis_insight }}
+  </div>
+{% endif %}

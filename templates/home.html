@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>📂 Upload Laporan Ekonomi</h2>
+<form method="POST" enctype="multipart/form-data" class="mt-3">
+  <div class="mb-3">
+    <input type="file" class="form-control" name="file" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Upload</button>
+</form>
+
+{% if preview %}
+  <h4 class="mt-4">Preview File</h4>
+  <div class="p-3 bg-light border rounded">
+    {{ preview | safe }}
+  </div>
+{% endif %}
+{% endblock %}

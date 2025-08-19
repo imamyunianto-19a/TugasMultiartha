@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>📊 Dashboard Analisis</h2>
+
+{% if data %}
+  <h4>Data CSV</h4>
+  <div class="table-responsive">
+    {{ data.to_html(classes="table table-bordered table-striped", index=False) | safe }}
+  </div>
+{% endif %}
+
+{% if line_chart %}
+  <h4 class="mt-4">📈 Tren Inflasi & Suku Bunga</h4>
+  <img src="data:image/png;base64,{{ line_chart }}" class="img-fluid border rounded shadow">
+{% endif %}
+
+{% if bar_chart %}
+  <h4 class="mt-4">📊 Cadangan Devisa & Transaksi</h4>
+  <img src="data:image/png;base64,{{ bar_chart }}" class="img-fluid border rounded shadow">
+{% endif %}
+
+{% if text_content %}
+  <h4 class="mt-4">📝 Laporan Teks</h4>
+  <div class="p-3 bg-light border rounded">
+    <pre>{{ text_content }}</pre>
+  </div>
+{% endif %}
+
+{% if analysis_summary %}
+  <h4 class="mt-4">🧠 Analisis AI</h4>
+  <div class="alert alert-info">
+    <b>Ringkasan:</b><br>{{ analysis_summary }}
+  </div>
+{% endif %}
+
+{% if analysis_insight %}
+  <div class="alert alert-success">
+    <b>Insight & Rekomendasi:</b><br>{{ analysis_insight }}
+  </div>
+{% endif %}
+{% endblock %}
